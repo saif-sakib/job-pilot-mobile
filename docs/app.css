@@ -53,6 +53,8 @@ input { width: 100%; margin: .25rem 0 .7rem; }
 label { display: block; font-weight: 620; }
 :focus-visible { outline: 3px solid #2057a6; outline-offset: 2px; }
 .primary { color: #fff; background: #21539d; border-color: #21539d; }
+.live { margin-bottom: .8rem; }
+.live-link { border-radius: 8px; padding: .45rem .7rem; text-decoration: none; }
 .status { margin-block: .75rem; color: var(--muted); }
 .status.error { color: #8b2231; }
 .muted { color: var(--muted); }

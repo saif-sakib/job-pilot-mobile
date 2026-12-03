@@ -11,6 +11,17 @@ let snapshot;
 let view = 'applications';
 let request = 0;
 
+async function linkWorkspace() {
+  try {
+    const response = await fetch('./workspace.json', {cache: 'no-store', credentials: 'omit'});
+    if (!response.ok) return;
+    const {url} = await response.json();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url || '')) return;
+    get('live-link').href = url;
+    get('live-workspace').hidden = false;
+  } catch { /* The saved snapshot is still available. */ }
+}
+
 function status(message, error = false) {
   get('status').textContent = message;
   get('status').classList.toggle('error', error);
@@ -179,3 +190,4 @@ get('views').addEventListener('click', event => {
   for (const tab of get('views').querySelectorAll('button')) tab.setAttribute('aria-pressed', String(tab === button));
   render();
 });
+linkWorkspace();
