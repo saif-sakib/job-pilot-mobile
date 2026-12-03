@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #17263d;
+  background: #f3f7fb;
+  --muted: #40536a;
+  --blue: #143d78;
+  --border: #b9c8d9;
+  --tint: #e4eefc;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 45rem); margin: 1.25rem auto 3rem; }
+h1, h2, h3 { line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: 1.45rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.12rem; }
+p { margin: .65rem 0; }
+code { font-size: .88em; }
+
+.header, .brand, .actions, .views {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.header { justify-content: space-between; margin-bottom: 1.1rem; }
+.brand img { display: block; border-radius: 10px; }
+.actions { justify-content: start; }
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 1rem;
+}
+
+button, input {
+  font: inherit;
+  min-height: 44px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .45rem .7rem;
+}
+button { cursor: pointer; font-weight: 650; }
+button:disabled { cursor: wait; opacity: .65; }
+input { width: 100%; margin: .25rem 0 .7rem; }
+label { display: block; font-weight: 620; }
+:focus-visible { outline: 3px solid #2057a6; outline-offset: 2px; }
+.primary { color: #fff; background: #21539d; border-color: #21539d; }
+.status { margin-block: .75rem; color: var(--muted); }
+.status.error { color: #8b2231; }
+.muted { color: var(--muted); }
+.views { margin-block: .85rem; }
+.views button[aria-pressed="true"] { background: var(--tint); border-color: #5f7ea9; color: var(--blue); }
+.count { font-size: .85em; min-width: 1ch; font-variant-numeric: tabular-nums; }
+.search { font-size: .94rem; }
+.records { display: grid; gap: .7rem; list-style: none; padding: 0; margin: .25rem 0 0; }
+.records p { margin-block: .3rem; overflow-wrap: anywhere; }
+.due { color: #822030; font-weight: 650; }
+a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 650; }
+
+@media (max-width: 420px) {
+  main { width: calc(100% - 1.5rem); margin-top: .85rem; }
+  .views button { flex: 1 1 auto; }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fb">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Job Pilot</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="brand">
+        <img src="./icon.png" width="44" height="44" alt="">
+        <h1>Job Pilot</h1>
+      </div>
+      <div id="controls" class="actions" hidden>
+        <button id="refresh" type="button">Refresh</button>
+        <button id="lock" type="button">Lock</button>
+      </div>
+    </header>
+
+    <section id="locked" class="card" aria-labelledby="unlock-title">
+      <h2 id="unlock-title">Unlock your dashboard</h2>
+      <p>Get your access key on your PC using <code>jobpilot mobile key</code>. Enter it here to view your application snapshot.</p>
+      <form id="unlock">
+        <label for="key">Access key</label>
+        <input id="key" type="password" autocapitalize="off" autocomplete="off" spellcheck="false" required>
+        <button class="primary" type="submit">Unlock</button>
+      </form>
+      <noscript>Enable JavaScript to unlock the snapshot on this device.</noscript>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <section id="dashboard" hidden>
+      <p id="updated" class="muted"></p>
+      <nav id="views" class="views" aria-label="Dashboard views">
+        <button type="button" data-view="applications" aria-pressed="true">Applications <span id="application-count" class="count"></span></button>
+        <button type="button" data-view="pending" aria-pressed="false">Pending forms <span id="pending-count" class="count"></span></button>
+        <button type="button" data-view="followups" aria-pressed="false">Follow-ups <span id="due-count" class="count"></span></button>
+      </nav>
+      <label class="search" for="search">Search company or role</label>
+      <input id="search" type="search" placeholder="Search" autocomplete="off">
+      <ol id="records" class="records" aria-label="Job records"></ol>
+      <p id="empty" class="muted" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
