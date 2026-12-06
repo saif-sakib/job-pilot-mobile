@@ -6,58 +6,21 @@
   <meta name="theme-color" content="#f3f7fb">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Job Pilot</title>
   <link rel="icon" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./app.css">
-  <script src="./app.js" defer></script>
 </head>
 <body>
   <main>
-    <header class="header">
-      <div class="brand">
-        <img src="./icon.png" width="44" height="44" alt="">
-        <h1>Job Pilot</h1>
-      </div>
-      <div id="controls" class="actions" hidden>
-        <button id="refresh" type="button">Refresh</button>
-        <button id="lock" type="button">Lock</button>
-      </div>
+    <header>
+      <img src="./icon.png" width="48" height="48" alt="">
+      <h1>Job Pilot</h1>
     </header>
-
-    <section id="live-workspace" class="card live" hidden>
-      <h2>Live workspace</h2>
-      <p>Sign in with your Google account to apply, log forms, and update your tracker while your PC is offline.</p>
-      <a class="primary live-link" id="live-link" target="_blank" rel="noopener noreferrer">Open live workspace</a>
-    </section>
-
-    <section id="locked" class="card" aria-labelledby="unlock-title">
-      <h2 id="unlock-title">Unlock your saved snapshot</h2>
-      <p>Use the key from <code>jobpilot mobile key</code> to view the last snapshot published from your PC.</p>
-      <form id="unlock">
-        <label for="key">Access key</label>
-        <input id="key" type="password" autocapitalize="off" autocomplete="off" spellcheck="false" required>
-        <button class="primary" type="submit">Unlock</button>
-      </form>
-      <noscript>Enable JavaScript to unlock the snapshot on this device.</noscript>
-    </section>
-
-    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
-
-    <section id="dashboard" hidden>
-      <p id="updated" class="muted"></p>
-      <nav id="views" class="views" aria-label="Dashboard views">
-        <button type="button" data-view="applications" aria-pressed="true">Applications <span id="application-count" class="count"></span></button>
-        <button type="button" data-view="pending" aria-pressed="false">Pending forms <span id="pending-count" class="count"></span></button>
-        <button type="button" data-view="followups" aria-pressed="false">Follow-ups <span id="due-count" class="count"></span></button>
-      </nav>
-      <label class="search" for="search">Search company or role</label>
-      <input id="search" type="search" placeholder="Search" autocomplete="off">
-      <ol id="records" class="records" aria-label="Job records"></ol>
-      <p id="empty" class="muted" hidden></p>
-    </section>
+    <p>Sign in with the Google account that owns your tracker to manage jobs, applications, and follow-ups from your phone.</p>
+    <a class="primary" href="https://script.google.com/macros/s/AKfycbxzKQdmM3-Hv7V82Xp0Ot4-ZeHtD6K6_myZrDqQCi_TGcuPIcjObhmI8UcvbXdCNKk0MA/exec">Open Job Pilot</a>
   </main>
 </body>
 </html>
